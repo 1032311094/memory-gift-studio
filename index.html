@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>拾光礼盒 · 聊天记录与照片AI纪念礼物工坊</title>
+  <meta name="description" content="响应支付宝阿宝许愿池 999+ 热门愿望：把聊天记录和照片一键变成专属互动回忆时间轴、纪念长信、可分享互动纪念网页与可打印 PDF 故事书。纯本地隐私 0 上传。" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/>
+            <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title serif">拾光礼盒 <span class="brand-tag">阿宝许愿池 999+ 愿望响应</span></div>
+          <div class="brand-sub">聊天记录 & 照片 → 互动纪念网页 · 回忆时间轴 · 纪念长信 · PDF 故事书</div>
+        </div>
+      </div>
+
+      <button id="openLlmBtn" class="ai-pill" title="支持接入通义千问 Qwen / DeepSeek 真实大模型深度润色纪念长信">
+        ✨ <span id="llmStatusText">本地文艺引擎</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-kicker">🎁 响应高赞愿望：把聊天记录和照片变成纪念礼物 · 隐私 100% 本地不上传</div>
+      <h1 class="serif">把散落手机里的聊天记录与照片，酿成一份能拆封的专属纪念礼物</h1>
+      <p>导入聊天记录与回忆照片，自动提取重要日期、暖心高频词与拍立得时间轴，生成专属纪念长信，一键打包成可发给 TA 拆封的独立互动网页或打印为 PDF 纪念故事书。</p>
+      <div class="demo-bar">
+        <button class="demo-btn active" data-demo="couple">💑 恋爱周年 · 深夜晚安回忆录</button>
+        <button class="demo-btn" data-demo="friends">🎓 闺蜜毕业 · 四年青春时光机</button>
+        <button class="demo-btn" data-demo="parents">🏡 致爸妈 · 家庭群温柔碎碎念</button>
+      </div>
+    </section>
+
+    <div class="layout">
+      <!-- 左栏：素材工坊 -->
+      <aside class="editor-col">
+        <div class="card">
+          <div class="card-head">
+            <div class="card-title">✍️ 定制礼物信息</div>
+            <span style="font-size:11.5px;color:var(--sage);font-weight:600;">🔒 纯本地不上传</span>
+          </div>
+
+          <div class="field">
+            <label>纪念礼物标题</label>
+            <input id="fTitle" placeholder="例如：我们一起走过的 365 个晴天" />
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label>送给谁（称呼）</label>
+              <input id="fRecipient" placeholder="例如：亲爱的林夏" />
+            </div>
+            <div class="field">
+              <label>落款（你的署名）</label>
+              <input id="fSender" placeholder="例如：阿哲" />
+            </div>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label>你们的关系</label>
+              <select id="fRelation">
+                <option value="恋人">恋人 / 伴侣</option>
+                <option value="挚友">闺蜜 / 挚友</option>
+                <option value="家人">父母 / 家人</option>
+                <option value="同事">同窗 / 搭档</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>纪念长信文风</label>
+              <select id="fStyle">
+                <option value="warm">温暖文艺电影感</option>
+                <option value="playful">俏皮甜蜜青春感</option>
+                <option value="family">质朴走心家书风</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label>上传回忆照片（支持多选，自动本地压缩）</label>
+            <div id="photoDrop" class="photo-drop" role="button" tabindex="0">
+              <div style="font-size:13.5px;font-weight:700;color:var(--rose-dark);">📷 点击添加本地照片</div>
+              <div style="font-size:11.5px;color:var(--text-2);margin-top:2px;">自动与回忆时间轴节点配对生成拍立得卡片</div>
+              <input id="photoInput" type="file" accept="image/*" multiple hidden />
+            </div>
+            <div id="thumbStrip" class="thumb-strip"></div>
+          </div>
+
+          <div class="field">
+            <label>粘贴聊天记录或文字故事（支持带日期格式）</label>
+            <textarea id="fChatLog" rows="8" placeholder="2025-12-06 21:18 阿哲: 外面下雨了我在地铁口等你..."></textarea>
+          </div>
+
+          <button id="buildBtn" class="btn btn-rose" style="width:100%;">✨ 生成专属拾光纪念礼盒</button>
+        </div>
+      </aside>
+
+      <!-- 右栏：纪念礼物实时预览与导出 -->
+      <section>
+        <div class="card">
+          <div class="keepsake-cover">
+            <div style="font-size:12px;color:var(--gold);font-weight:700;letter-spacing:2px;">KEEPSAKE EDITION · 专属拾光纪念册</div>
+            <h2 id="previewTitle" class="serif">致林夏：我们一起走过的 365 个晴天</h2>
+            <div id="previewMeta" class="keepsake-meta">送给 亲爱的林夏 · 来自 永远站在你这边的阿哲</div>
+
+            <div class="stat-row">
+              <div class="stat-box"><strong id="stDays">365 天</strong><span>跨越时光</span></div>
+              <div class="stat-box"><strong id="stMsgs">9 条</strong><span>珍藏金句</span></div>
+              <div class="stat-box"><strong id="stNodes">5 章</strong><span>回忆节点</span></div>
+            </div>
+            <div id="kwCloud" class="kw-cloud"></div>
+          </div>
+
+          <div class="action-strip" style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:14px;">
+            <button id="exportHtmlBtn" class="btn btn-rose btn-sm" style="flex:1;">🎁 导出可发给TA的互动纪念网页 (.html)</button>
+            <button id="printPdfBtn" class="btn btn-gold btn-sm">📖 导出/打印 PDF 故事书</button>
+            <button id="polishBtn" class="btn btn-ghost btn-sm">✨ AI 深度润色长信</button>
+          </div>
+
+          <div class="gift-tabs" role="tablist">
+            <button class="gtab active" data-gtab="timeline">🕰️ 互动回忆时间轴</button>
+            <button class="gtab" data-gtab="letter">💌 专属纪念长信</button>
+          </div>
+
+          <div id="gpanel-timeline" class="gpanel active">
+            <div id="timelineBox" class="timeline"></div>
+          </div>
+
+          <div id="gpanel-letter" class="gpanel">
+            <div id="letterPaper" class="letter-paper serif"></div>
+            <div style="margin-top:12px;display:flex;gap:8px;">
+              <button id="copyLetterBtn" class="btn btn-ghost btn-sm">📋 复制纪念长信</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <p class="footer-note">
+      拾光礼盒 · 支付宝「智能体涌现奖」生活好帮手参赛作品 · 全部聊天记录与照片均在本地浏览器完成创作打包，守护最私密的个人回忆。
+    </p>
+  </main>
+
+  <!-- 真实大模型配置弹窗 -->
+  <div id="llmModal" class="modal-mask" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="card-head">
+        <div class="card-title">✨ 真实大模型深度润色引擎（可选）</div>
+        <button id="closeLlmBtn" class="btn btn-ghost btn-sm">关闭</button>
+      </div>
+      <p style="font-size:12.5px;color:var(--text-2);margin-bottom:12px;">
+        默认使用零配置「本地文艺创作引擎」秒级成文；开启真实大模型后（支持阿里云百炼 Qwen / DeepSeek / OpenAI 兼容接口），点击「AI 深度润色长信」可实时为你扩写更具电影感的专属回忆长信。
+      </p>
+      <div class="field">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+          <input id="llmEnabled" type="checkbox" style="width:18px;height:18px;" />
+          <span>启用真实大模型润色（失败自动回退本地引擎）</span>
+        </label>
+      </div>
+      <div class="field"><label>API Base URL</label><input id="llmBaseUrl" placeholder="https://dashscope.aliyuncs.com/compatible-mode/v1" /></div>
+      <div class="field-row">
+        <div class="field"><label>模型名</label><input id="llmModel" placeholder="qwen-plus" /></div>
+        <div class="field"><label>API Key（仅存本机）</label><input id="llmKey" type="password" placeholder="sk-..." /></div>
+      </div>
+      <button id="saveLlmBtn" class="btn btn-rose" style="width:100%;">保存配置</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
