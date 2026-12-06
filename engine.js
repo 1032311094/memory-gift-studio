@@ -15,72 +15,83 @@ function makePolaroidSvg(c1, c2, emoji, caption) {
   return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
 }
 
-const DEMO_STORIES = {
-  couple: {
-    key: "couple",
-    label: "💑 恋爱周年 · 深夜晚安回忆录",
-    title: "致林夏：我们一起走过的 365 个晴天",
-    recipient: "亲爱的林夏",
-    sender: "永远站在你这边的阿哲",
-    relation: "恋人",
-    style: "warm",
-    photos: [
-      { caption: "初遇雨夜的咖啡馆", dataUrl: makePolaroidSvg("#E07A5F", "#F2CC8F", "☕", "初遇雨夜的咖啡馆") },
-      { caption: "第一次看海的日落", dataUrl: makePolaroidSvg("#C95B4B", "#F4A261", "🌅", "第一次一起看日落") },
-      { caption: "跨年烟花下的约定", dataUrl: makePolaroidSvg("#3D405B", "#C95B4B", "🎆", "跨年烟花下的约定") },
-      { caption: "一起做饭的小周末", dataUrl: makePolaroidSvg("#4F772D", "#90A955", "🍲", "烟火气的小周末") }
-    ],
-    chatLog: `2025-12-06 21:18 阿哲: 外面突然下大雨了，你带伞了吗？我在地铁口咖啡店等你呀
-2025-12-06 21:20 林夏: 没带呜呜，刚出站就看到你举着两杯热拿铁，那一刻突然觉得冬天也没那么冷了
-2026-02-14 18:40 阿哲: 偷偷订了靠海的民宿，明天一早我们去看海上日出！
-2026-02-14 18:42 林夏: 笨蛋，明明昨晚还说要加班，结果行李都帮我收拾好了，太幸福啦
-2026-05-01 19:30 林夏: 今天第一次挑战番茄牛腩，虽然稍微咸了一点点哈哈
-2026-05-01 19:32 阿哲: 胡说，我连汤都拌饭吃光了！以后每个周末我都给你打下手
-2026-08-20 23:12 阿哲: 加班到这么晚辛苦啦，门口外卖袋里放了热豆浆和暖宝宝，回家趁热喝
-2026-08-20 23:15 林夏: 谢谢你总是记得我所有的碎碎念，有你在真好，晚安呀
-2026-12-06 00:01 阿哲: 一周年快乐！这一年我们说了三百多次晚安，未来还有很多个一年要一起走`
-  },
-  friends: {
-    key: "friends",
-    label: "🎓 闺蜜毕业 · 四年青春时光机",
-    title: "给 406 宿舍的毕业纪念册",
-    recipient: "最好的拍档小满",
-    sender: "陪你熬夜吃烧烤的周周",
-    relation: "挚友",
-    style: "playful",
-    photos: [
-      { caption: "军训晒黑的合照", dataUrl: makePolaroidSvg("#2A9D8F", "#8AB17D", "📸", "大一军训合影") },
-      { caption: "图书馆冲刺期末周", dataUrl: makePolaroidSvg("#457B9D", "#A8DADC", "📚", "期末周通宵战友") },
-      { caption: "毕业晚会的荧光海", dataUrl: makePolaroidSvg("#9B5DE5", "#F15BB5", "🎓", "毕业快乐不散场") }
-    ],
-    chatLog: `2023-09-12 22:10 周周: 军训第一天腿已经不是自己的了，楼下小卖部冰西瓜走起？
-2023-09-12 22:11 小满: 必须冲！你占位置我带勺子，咱俩这辈子锁死了
-2024-06-21 01:40 小满: 高数重点我都整理成思维导图发你了，撑住，考完去吃火锅！
-2024-06-21 01:43 周周: 救命恩人！没有你我肯定挂科，明天烤肉我请客！
-2025-10-03 16:20 周周: 毕业旅行第一站成功打卡海边，风把头发吹成梅超风也要拍一百张
-2026-06-18 23:55 小满: 虽然以后在不同城市上班了，但不管什么时候受委屈了，随时打给我，我永远接你电话！`
-  },
-  parents: {
-    key: "parents",
-    label: "🏡 致爸妈 · 家庭群里的温柔碎碎念",
-    title: "家书拾光：藏在微信群里的爱",
-    recipient: "亲爱的爸爸妈妈",
-    sender: "一直牵挂你们的孩子",
-    relation: "家人",
-    style: "family",
-    photos: [
-      { caption: "年夜饭满满一桌菜", dataUrl: makePolaroidSvg("#B84A39", "#E09F3E", "🥟", "热气腾腾年夜饭") },
-      { caption: "阳台上爸爸养的兰花", dataUrl: makePolaroidSvg("#386641", "#A7C957", "🌿", "阳台盛开的兰花") },
-      { caption: "一起逛公园的午后", dataUrl: makePolaroidSvg("#BC6C25", "#DDA15E", "☀️", "温暖的午后散步") }
-    ],
-    chatLog: `2025-11-15 08:12 妈妈: 天气预报说明天降温十度，厚秋裤和羽绒服记得拿出来穿，别耍帅着凉
-2025-11-15 08:20 我: 知道啦妈，已经套上秋裤了，你们在家也要注意保暖
-2026-01-28 17:30 爸爸: 酱牛肉和饺子馅我都提前卤好了，高铁快到站发个消息，我去出站口接你
-2026-01-28 17:35 我: 爸你别在寒风里等太久，我出站给你打电话！
-2026-05-10 12:10 妈妈: 寄了一箱家里现摘的樱桃和腊肠，明天中午到，记得跟同事分着吃
-2026-10-01 20:45 我: 翻看聊天记录才发现，你们每天问我“吃饭了吗”，就是这世上最踏实的安全感`
-  }
-};
+function relDate(daysAgo, hm) {
+  const d = new Date();
+  d.setDate(d.getDate() - daysAgo);
+  const s = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  return hm ? `${s} ${hm}` : s;
+}
+
+function buildDemoStories() {
+  return {
+    couple: {
+      key: "couple",
+      label: "💑 恋爱周年 · 深夜晚安回忆录",
+      title: "致林夏：我们一起走过的 365 个晴天",
+      recipient: "亲爱的林夏",
+      sender: "永远站在你这边的阿哲",
+      relation: "恋人",
+      style: "warm",
+      photos: [
+        { caption: "初遇雨夜的咖啡馆", dataUrl: makePolaroidSvg("#E07A5F", "#F2CC8F", "☕", "初遇雨夜的咖啡馆") },
+        { caption: "第一次看海的日落", dataUrl: makePolaroidSvg("#C95B4B", "#F4A261", "🌅", "第一次一起看日落") },
+        { caption: "跨年烟花下的约定", dataUrl: makePolaroidSvg("#3D405B", "#C95B4B", "🎆", "跨年烟花下的约定") },
+        { caption: "一起做饭的小周末", dataUrl: makePolaroidSvg("#4F772D", "#90A955", "🍲", "烟火气的小周末") }
+      ],
+      chatLog: `${relDate(365, "21:18")} 阿哲: 外面突然下大雨了，你带伞了吗？我在地铁口咖啡店等你呀
+${relDate(365, "21:20")} 林夏: 没带呜呜，刚出站就看到你举着两杯热拿铁，那一刻突然觉得冬天也没那么冷了
+${relDate(295, "18:40")} 阿哲: 偷偷订了靠海的民宿，明天一早我们去看海上日出！
+${relDate(295, "18:42")} 林夏: 笨蛋，明明昨晚还说要加班，结果行李都帮我收拾好了，太幸福啦
+${relDate(219, "19:30")} 林夏: 今天第一次挑战番茄牛腩，虽然稍微咸了一点点哈哈
+${relDate(219, "19:32")} 阿哲: 胡说，我连汤都拌饭吃光了！以后每个周末我都给你打下手
+${relDate(108, "23:12")} 阿哲: 加班到这么晚辛苦啦，门口外卖袋里放了热豆浆和暖宝宝，回家趁热喝
+${relDate(108, "23:15")} 林夏: 谢谢你总是记得我所有的碎碎念，有你在真好，晚安呀
+${relDate(0, "00:01")} 阿哲: 一周年快乐！这一年我们说了三百多次晚安，未来还有很多个一年要一起走`
+    },
+    friends: {
+      key: "friends",
+      label: "🎓 闺蜜毕业 · 四年青春时光机",
+      title: "给 406 宿舍的毕业纪念册",
+      recipient: "最好的拍档小满",
+      sender: "陪你熬夜吃烧烤的周周",
+      relation: "挚友",
+      style: "playful",
+      photos: [
+        { caption: "军训晒黑的合照", dataUrl: makePolaroidSvg("#2A9D8F", "#8AB17D", "📸", "大一军训合影") },
+        { caption: "图书馆冲刺期末周", dataUrl: makePolaroidSvg("#457B9D", "#A8DADC", "📚", "期末周通宵战友") },
+        { caption: "毕业晚会的荧光海", dataUrl: makePolaroidSvg("#9B5DE5", "#F15BB5", "🎓", "毕业快乐不散场") }
+      ],
+      chatLog: `${relDate(1010, "22:10")} 周周: 军训第一天腿已经不是自己的了，楼下小卖部冰西瓜走起？
+${relDate(1010, "22:11")} 小满: 必须冲！你占位置我带勺子，咱俩这辈子锁死了
+${relDate(730, "01:40")} 小满: 高数重点我都整理成思维导图发你了，撑住，考完去吃火锅！
+${relDate(730, "01:43")} 周周: 救命恩人！没有你我肯定挂科，明天烤肉我请客！
+${relDate(240, "16:20")} 周周: 毕业旅行第一站成功打卡海边，风把头发吹成梅超风也要拍一百张
+${relDate(3, "23:55")} 小满: 虽然以后在不同城市上班了，但不管什么时候受委屈了，随时打给我，我永远接你电话！`
+    },
+    parents: {
+      key: "parents",
+      label: "🏡 致爸妈 · 家庭群里的温柔碎碎念",
+      title: "家书拾光：藏在微信群里的爱",
+      recipient: "亲爱的爸爸妈妈",
+      sender: "一直牵挂你们的孩子",
+      relation: "家人",
+      style: "family",
+      photos: [
+        { caption: "年夜饭满满一桌菜", dataUrl: makePolaroidSvg("#B84A39", "#E09F3E", "🥟", "热气腾腾年夜饭") },
+        { caption: "阳台上爸爸养的兰花", dataUrl: makePolaroidSvg("#386641", "#A7C957", "🌿", "阳台盛开的兰花") },
+        { caption: "一起逛公园的午后", dataUrl: makePolaroidSvg("#BC6C25", "#DDA15E", "☀️", "温暖的午后散步") }
+      ],
+      chatLog: `${relDate(320, "08:12")} 妈妈: 天气预报说明天降温十度，厚秋裤和羽绒服记得拿出来穿，别耍帅着凉
+${relDate(320, "08:20")} 我: 知道啦妈，已经套上秋裤了，你们在家也要注意保暖
+${relDate(240, "17:30")} 爸爸: 酱牛肉和饺子馅我都提前卤好了，高铁快到站发个消息，我去出站口接你
+${relDate(240, "17:35")} 我: 爸你别在寒风里等太久，我出站给你打电话！
+${relDate(140, "12:10")} 妈妈: 寄了一箱家里现摘的樱桃和腊肠，明天中午到，记得跟同事分着吃
+${relDate(2, "20:45")} 我: 翻看聊天记录才发现，你们每天问我“吃饭了吗”，就是这世上最踏实的安全感`
+    }
+  };
+}
+
+const DEMO_STORIES = buildDemoStories();
 
 const WARM_KEYWORDS = [
   "晚安", "幸福", "谢谢", "一起", "温暖", "记得", "开心", "火锅", "日出", "回家",

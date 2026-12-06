@@ -25,6 +25,7 @@
     fChatLog: document.getElementById("fChatLog"),
     photoDrop: document.getElementById("photoDrop"),
     photoInput: document.getElementById("photoInput"),
+    chatFileInput: document.getElementById("chatFileInput"),
     thumbStrip: document.getElementById("thumbStrip"),
     buildBtn: document.getElementById("buildBtn"),
     previewTitle: document.getElementById("previewTitle"),
@@ -95,7 +96,24 @@
     if (notify) showToast(`已切换演示主题：${d.label}`);
   }
 
+  const DRAFT_KEY = "memory_gift_draft_v2";
+
+  function saveDraft() {
+    try {
+      localStorage.setItem(DRAFT_KEY, JSON.stringify({
+        title: el.fTitle.value,
+        recipient: el.fRecipient.value,
+        sender: el.fSender.value,
+        relation: el.fRelation.value,
+        style: el.fStyle.value,
+        chatLog: el.fChatLog.value,
+        photos: currentPhotos
+      }));
+    } catch {}
+  }
+
   function rebuildGift(notify) {
+    saveDraft();
     currentModel = buildMemoryModel({
       title: el.fTitle.value.trim(),
       recipient: el.fRecipient.value.trim(),
@@ -106,7 +124,7 @@
       photos: currentPhotos
     });
     renderPreview(currentModel);
-    if (notify) showToast("专属拾光纪念礼盒已生成！");
+    if (notify) showToast("专属拾光纪念礼盒已生成并自动保存到本地！");
   }
 
   function renderPreview(m) {
@@ -154,6 +172,27 @@
       el.gpanels.forEach((p) => p.classList.toggle("active", p.id === `gpanel-${id}`));
     });
   });
+
+  // Upload .txt chat log file (UTF-8 / GB18030 auto-detect)
+  if (el.chatFileInput) {
+    el.chatFileInput.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const buf = reader.result;
+        let text = new TextDecoder("utf-8", { fatal: false }).decode(buf);
+        if (text.includes("\uFFFD")) {
+          try { text = new TextDecoder("gb18030").decode(buf); } catch {}
+        }
+        el.fChatLog.value = text.slice(0, 20000);
+        el.demoBtns.forEach((b) => b.classList.remove("active"));
+        rebuildGift(false);
+        showToast(`已从 ${file.name} 本地导入聊天记录！`);
+      };
+      reader.readAsArrayBuffer(file);
+    });
+  }
 
   // Upload multiple photos with client-side resize
   el.photoDrop.addEventListener("click", () => el.photoInput.click());
@@ -268,7 +307,20 @@
     showToast("真实大模型润色配置已保存！");
   });
 
-  // Init
+  // Init: restore saved local draft if present, otherwise load dynamic-date couple demo
   syncLlmBadge();
-  loadDemo("couple", false);
+  const savedDraft = (() => { try { return JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); } catch { return null; } })();
+  if (savedDraft && savedDraft.chatLog) {
+    el.fTitle.value = savedDraft.title || "";
+    el.fRecipient.value = savedDraft.recipient || "";
+    el.fSender.value = savedDraft.sender || "";
+    el.fRelation.value = savedDraft.relation || "恋人";
+    el.fStyle.value = savedDraft.style || "warm";
+    el.fChatLog.value = savedDraft.chatLog || "";
+    currentPhotos = Array.isArray(savedDraft.photos) ? savedDraft.photos : [];
+    renderThumbs();
+    rebuildGift(false);
+  } else {
+    loadDemo("couple", false);
+  }
 })();

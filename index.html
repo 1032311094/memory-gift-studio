@@ -97,8 +97,14 @@
           </div>
 
           <div class="field">
-            <label>粘贴聊天记录或文字故事（支持带日期格式）</label>
-            <textarea id="fChatLog" rows="8" placeholder="2025-12-06 21:18 阿哲: 外面下雨了我在地铁口等你..."></textarea>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+              <label style="margin:0;">上传或粘贴聊天记录 / 文字故事</label>
+              <label class="btn btn-ghost btn-sm" style="padding:3px 9px;font-size:11.5px;cursor:pointer;">
+                📄 导入 .txt 聊天文件
+                <input id="chatFileInput" type="file" accept=".txt,.csv,.log" hidden />
+              </label>
+            </div>
+            <textarea id="fChatLog" rows="8" placeholder="格式示例：YYYY-MM-DD HH:MM 说话人: 聊天内容..."></textarea>
           </div>
 
           <button id="buildBtn" class="btn btn-rose" style="width:100%;">✨ 生成专属拾光纪念礼盒</button>
